@@ -125,3 +125,7 @@ coverage number.
 
 This site is built on the Tailwind UI Spotlight template, which is covered by
 the [Tailwind UI license](https://tailwindui.com/license). See `LICENSE.md`.
+
+## Open Source & Activity
+
+`/activity` displays public repositories and merged open-source pull requests alongside aggregate GitHub contribution counts, including private contribution counts without repository names. Data is revalidated daily. Set `GITHUB_TOKEN` to a read-only token for the account: a fine-grained token needs read access to public repositories and account contribution data; a classic token needs no repository scopes for public data. Private contribution counts require the account to have private contributions enabled on its GitHub profile. Optionally set `GITHUB_FEATURED_REPOS` to comma-separated repository names in display order; otherwise the six most recently pushed repositories are shown. Set these variables in Coolify's environment for production. Without a token the page links to the GitHub profile.
