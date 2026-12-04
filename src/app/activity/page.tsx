@@ -65,9 +65,9 @@ function ActivityStats({ activity }: { activity: Activity }) {
                 rx="2"
                 className={colors[day.level]}
               >
-                <title>
-                  {day.date}: {day.contributionCount} contributions
-                </title>
+                <title>{`${day.date}: ${day.contributionCount} contribution${
+                  day.contributionCount === 1 ? '' : 's'
+                }`}</title>
               </rect>
             )),
           )}
@@ -119,7 +119,8 @@ function Repositories({ activity }: { activity: Activity }) {
             )}
             <p className="relative z-10 mt-6 text-sm text-zinc-600 dark:text-zinc-400">
               {repo.primaryLanguage?.name ?? 'Language not specified'} ·{' '}
-              {repo.stargazerCount} stars · Last pushed{' '}
+              {repo.stargazerCount}{' '}
+              {repo.stargazerCount === 1 ? 'star' : 'stars'} · Last pushed{' '}
               {repo.pushedAt.slice(0, 10)}
             </p>
           </Card>
