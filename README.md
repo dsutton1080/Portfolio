@@ -1,6 +1,6 @@
 # Personal Portfolio
 
-The source for [portfolio.dsuttonserver.net](https://portfolio.dsuttonserver.net) — a
+The source for [dsutton.dev](https://dsutton.dev) — a
 Next.js site whose content is stored in MongoDB and edited through a built-in
 admin panel rather than by redeploying.
 

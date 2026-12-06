@@ -19,12 +19,12 @@ module.exports = {
   ci: {
     collect: {
       url: [
-        'https://portfolio.dsuttonserver.net/',
-        'https://portfolio.dsuttonserver.net/resume',
-        'https://portfolio.dsuttonserver.net/experience',
-        'https://portfolio.dsuttonserver.net/projects',
-        'https://portfolio.dsuttonserver.net/login',
-        'https://portfolio.dsuttonserver.net/signup',
+        'https://dsutton.dev/',
+        'https://dsutton.dev/resume',
+        'https://dsutton.dev/experience',
+        'https://dsutton.dev/projects',
+        'https://dsutton.dev/login',
+        'https://dsutton.dev/signup',
       ],
       numberOfRuns: 3,
       settings: {
