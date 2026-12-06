@@ -134,7 +134,7 @@ export default async function ActivityPage() {
   return (
     <SimpleLayout
       title="Open Source & Activity"
-      intro="A look at my GitHub activity over the past year, including contributions to private repositories."
+      intro="A look at my GitHub activity over the past year."
     >
       {!activity ? (
         <p className="text-zinc-600 dark:text-zinc-400">
