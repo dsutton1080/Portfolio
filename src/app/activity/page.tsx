@@ -2,7 +2,7 @@ import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { getActivity } from '@/lib/github'
 
-export const revalidate = 86400
+export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Open Source & Activity',
   description: 'GitHub activity and open source work.',
