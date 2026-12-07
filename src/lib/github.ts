@@ -1,3 +1,5 @@
+import { unstable_cache } from 'next/cache'
+
 const query = `query {
   user(login: "dsutton1080") {
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
@@ -100,22 +102,34 @@ export function shapeCalendar(
   )
 }
 
+async function fetchActivity(token: string): Promise<Response> {
+  const response = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      Authorization: `bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ query }),
+  })
+  if (!response.ok) throw new Error(`GitHub API ${response.status}`)
+  const result = await response.json()
+  if (result.errors || !result.data?.user) throw new Error('GitHub API error')
+  return result.data
+}
+
 export async function getActivity(token = process.env.GITHUB_TOKEN) {
   if (!token) return null
   try {
-    const response = await fetch('https://api.github.com/graphql', {
-      method: 'POST',
-      headers: {
-        Authorization: `bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ query }),
-      next: { revalidate: 86400 },
-    })
-    if (!response.ok) return null
-    const result = await response.json()
-    if (result.errors || !result.data?.user) return null
-    return shapeActivity(result.data, process.env.GITHUB_FEATURED_REPOS)
+    // Cached at runtime rather than at build, so a stale snapshot can't ship
+    // inside the Docker image and survive redeploys. The token is captured in
+    // the closure to keep it out of the cache key; failures throw and are not
+    // cached.
+    const data = await unstable_cache(
+      () => fetchActivity(token),
+      ['github-activity'],
+      { revalidate: 86400 },
+    )()
+    return shapeActivity(data, process.env.GITHUB_FEATURED_REPOS)
   } catch {
     return null
   }
